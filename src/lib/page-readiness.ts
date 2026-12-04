@@ -13,9 +13,14 @@ export function createPageReadiness() {
   let stableSince = performance.now();
   let lastRead = -Infinity;
   let result = false;
+  // Hard ceiling (4 Dec 2026): on a slow connection the cover must still lift.
+  // Media that is not ready by then finishes loading behind the page.
+  const startedAt = performance.now();
+  const MAX_WAIT_MS = 8000;
 
   const check = () => {
     const now = performance.now();
+    if (now - startedAt >= MAX_WAIT_MS) return (result = true);
     // Media/layout reads are batched at 10Hz, not for every dot of the sweep.
     if (now - lastRead < 100) return result;
     lastRead = now;
@@ -23,8 +28,13 @@ export function createPageReadiness() {
     if (!main) return false;
     const inView = (element: Element) => {
       const box = element.getBoundingClientRect();
-      return box.width > 0 && box.height > 0 && box.bottom > 0
-        && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
+      if (!(box.width > 0 && box.height > 0 && box.bottom > 0
+        && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth)) return false;
+      // 4 Dec 2026: geometry alone counted the home hero's hidden "offer"
+      // layer (visibility:hidden until scrolled) as on screen. Its lazy images
+      // never load while hidden, so decode() never settled and the cover hung.
+      return typeof element.checkVisibility !== "function"
+        || element.checkVisibility({ visibilityProperty: true, opacityProperty: true });
     };
 
     let mediaReady = true;
