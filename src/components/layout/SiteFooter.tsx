@@ -206,11 +206,15 @@ export function SiteFooter() {
                   registration block is not shown. md and up are unchanged. */}
               {/* Links home — site-wide review comment GA8, 13 Nov 2026. */}
               <Link href="/" className="block w-44 max-md:mx-auto">
+                {/* A 352px WebP of the same supplied file (2x the 176px it
+                    shows at), 4 Dec 2026: images are no longer resized per
+                    request, and the 274 KB master was the slowest thing in
+                    the footer. Resized only, never redrawn (rule 3). */}
                 <Image
-                  src="/brand/logo-stacked.png"
+                  src="/brand/logo-stacked-352.webp"
                   alt={`${org.name} — ${org.legalName}. Home`}
-                  width={1990}
-                  height={2338}
+                  width={352}
+                  height={414}
                   className="w-44"
                 />
               </Link>

@@ -1,6 +1,6 @@
 # Deploying to Cloudflare Workers
 
-*Last updated: 8 November 2026*
+*Last updated: 4 December 2026*
 
 ## Why
 
@@ -39,3 +39,20 @@ npm run cf:deploy    # build + wrangler deploy
   Checked in local workerd; recheck after any font or image added to the card.
 - The `next.config.ts` redirects (`/resources` → `/the-record`) are handled by
   the adapter, not by Vercel.
+
+## Speed setup (4 December 2026)
+
+- **HTML** is read from prerendered static assets (`open-next.config.ts`:
+  static-assets incremental cache + cache interception), not re-rendered.
+- **Images** go through Cloudflare Image Transformations on the
+  `yachatdac.com.au` zone (`src/lib/image-loader.ts`), enabled in the
+  dashboard under Images → Transformations. Free tier: 5,000 unique
+  transformations a month; widths are limited in `next.config.ts` to stay
+  inside it.
+- **Films** (`*.webm`) are served from the R2 bucket `yachatdac-media` at
+  `https://media.yachatdac.com.au` (`src/content/media-origin.ts`), because
+  Workers static assets do not answer Range requests and a film had to fully
+  download before it could play. Re-upload a changed film with
+  `npx wrangler r2 object put yachatdac-media/<path> --file public/<path> --content-type video/webm --remote`.
+- **Loader cover** ignores hidden images and lifts after 8s at most
+  (`src/lib/page-readiness.ts`).

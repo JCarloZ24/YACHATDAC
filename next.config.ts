@@ -19,11 +19,14 @@ const nextConfig: NextConfig = {
     // full-bleed plates on /partnerships, which already passed `quality={90}`
     // and were silently served at 85 because it was not on this list.
     qualities: [75, 85, 90],
-    // 4 Dec 2026, on Cloudflare: per-request resizing through the IMAGES
-    // binding took 2-4s an image and some failed outright (footer lockup,
-    // Living Work frame). The library is already WebP derivatives sized for
-    // the page, so they are served as-is, from the edge cache.
-    unoptimized: true,
+    // 4 Dec 2026, on Cloudflare: the IMAGES binding resized per request
+    // (2-4s, some failures). Zone Image Transformations resize once and cache;
+    // see src/lib/image-loader.ts. Fewer widths keeps unique transformations
+    // well inside the free 5,000 a month.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 1080, 1600, 2400],
+    imageSizes: [96, 256, 384],
   },
 
   // Australian English throughout, and the org is an Australian corporation.
