@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/content/media-origin";
 /**
  * Home collage, user screenshot 8 September 2026 (F7/F8, R11, D5).
  * Mid-fidelity selection of supplied photos; origin names the exact library
@@ -102,9 +103,9 @@ export const homeLoaderFilm = {
    * chosen it, having it was the whole cost.
    */
   tiers: {
-    small: "/media/home/derivatives/home-loader-960.webm",
-    medium: "/media/home/derivatives/home-loader-1440.webm",
-    large: "/media/home/derivatives/home-loader-1920.webm",
+    small: `${MEDIA_ORIGIN}/media/home/derivatives/home-loader-960.webm`,
+    medium: `${MEDIA_ORIGIN}/media/home/derivatives/home-loader-1440.webm`,
+    large: `${MEDIA_ORIGIN}/media/home/derivatives/home-loader-1920.webm`,
   },
   poster: "/media/home/derivatives/home-loader-poster.webp",
   origin: "Main_V2_16.mp4 (supplied master, gitignored)",

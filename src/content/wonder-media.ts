@@ -1,3 +1,4 @@
+import { MEDIA_ORIGIN } from "@/content/media-origin";
 /**
  * Wonder — the hi-fi frame's photography, slot by slot
  * (`01 · Wonder · HI-FI · Desktop`, Figma 2033:4367).
@@ -100,12 +101,12 @@ export const wonderHeroSlot: MediaSlot = {
  */
 export const wonderHeroVideo = {
   tiers: {
-    small: "/media/wonder/wonder-hero-960.webm",
-    medium: "/media/wonder/wonder-hero-1440.webm",
-    large: "/media/wonder/wonder-hero-1920.webm",
-    portraitSmall: "/media/wonder/wonder-hero-portrait-1152.webm",
-    portrait: "/media/wonder/wonder-hero-portrait-1440.webm",
-    portraitWide: "/media/wonder/wonder-hero-wide-1536.webm",
+    small: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-960.webm`,
+    medium: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-1440.webm`,
+    large: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-1920.webm`,
+    portraitSmall: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-portrait-1152.webm`,
+    portrait: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-portrait-1440.webm`,
+    portraitWide: `${MEDIA_ORIGIN}/media/wonder/wonder-hero-wide-1536.webm`,
   },
   supersEnd: 0,
   label:
