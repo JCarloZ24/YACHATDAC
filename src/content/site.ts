@@ -285,12 +285,13 @@ export const footerNav: { title: string; links: NavChild[] }[] = [
   {
     title: "Get in touch",
     links: [
-      // Action Network forms, supplied 4 Dec 2026 (GA6). Research and
-      // partnerships have a form each, so the old combined link is split.
-      { title: "General enquiries", href: "https://actionnetwork.org/forms/contact-form-25/" },
-      { title: "Guesting enquiries", href: "https://actionnetwork.org/forms/guest-form/" },
-      { title: "Research enquiries", href: "https://actionnetwork.org/forms/research-query/" },
-      { title: "Partnership enquiries", href: "https://actionnetwork.org/forms/partnership-query/" },
+      // Action Network forms, embedded on /connect (4 Dec 2026, GA6). Each
+      // link opens Connect on its own form.
+      { title: "General enquiries", href: "/connect?form=general#enquire" },
+      { title: "Guesting enquiries", href: "/connect?form=guest#enquire" },
+      { title: "Research enquiries", href: "/connect?form=research#enquire" },
+      { title: "Partnership enquiries", href: "/connect?form=partnership#enquire" },
+      { title: "Subscribe to updates", href: "/connect#subscribe" },
       { title: "Ranger exchange", href: "/connect" },
     ],
   },

@@ -52,24 +52,21 @@ export const contactDetails: readonly ContactDetail[] = [
 
 /**
  * Enquiry forms — Action Network, supplied by the YACHATDAC team 4 Dec 2026
- * in answer to the site-wide review (GA6, GA10). These replace a published
- * email address and phone number as the Connect page's primary actions.
+ * in answer to the site-wide review (GA6, GA10), embedded on /connect at the
+ * team's request. They replace a published email address and phone number.
  */
 export const enquiryForms = [
-  { title: "Guest enquiry", href: "https://actionnetwork.org/forms/guest-form/" },
-  {
-    title: "Partnership enquiry",
-    href: "https://actionnetwork.org/forms/partnership-query/",
-  },
-  {
-    title: "Research enquiry",
-    href: "https://actionnetwork.org/forms/research-query/",
-  },
-  {
-    title: "General enquiry",
-    href: "https://actionnetwork.org/forms/contact-form-25/",
-  },
+  { key: "general", title: "General enquiry", slug: "contact-form-25" },
+  { key: "guest", title: "Guest enquiry", slug: "guest-form" },
+  { key: "partnership", title: "Partnership enquiry", slug: "partnership-query" },
+  { key: "research", title: "Research enquiry", slug: "research-query" },
 ] as const;
+
+/** Mailing list, supplied the same day. */
+export const subscribeForm = {
+  title: "Subscribe to updates",
+  slug: "subscribe-to-updates-10",
+} as const;
 
 /**
  * The router — "Different things go to different people."

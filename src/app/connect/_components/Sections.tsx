@@ -1,6 +1,5 @@
 import { CardRail } from "@/components/ui/CardRail";
 import { ContactDetails } from "@/components/sections/ContactDetails";
-import { EditorialNote } from "@/components/ui/EditorialNote";
 import {
   BlobButton,
   RingArtwork,
@@ -8,7 +7,8 @@ import {
   WaveDivider,
 } from "@/components/ui/Furniture";
 import type { SeamGlyphMotif } from "@/components/ui/Furniture";
-import { contactNote, enquiryForms } from "@/content/contact";
+import { contactNote } from "@/content/contact";
+import { EnquiryForms, SubscribeForm } from "./EnquiryForms";
 
 /**
  * /connect — "Get in touch", at hi-fi weight.
@@ -295,31 +295,28 @@ export function WaysIn() {
  */
 export function NoForm() {
   return (
-    <section className="relative bg-roasted text-canvas">
+    <section id="enquire" className="relative scroll-mt-28 bg-roasted text-canvas">
       <WaveDivider ground="var(--color-roasted)" />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <RingArtwork piece="b" className="top-[9%] left-[66%] w-[47.5rem]" />
       </div>
 
       <div className={`${COLUMN} relative py-16 lg:py-24`}>
+        {/* 4 Dec 2026: the "No form" hold became the forms themselves —
+            Action Network embeds, supplied by the team (see EnquiryForms). */}
         <p className="eyebrow text-base leading-[1.3] tracking-[0.16em] text-gold sm:text-2xl sm:tracking-[0.25em]">
-          No form — and that is on purpose
+          Send us a message
         </p>
-        <p className="mt-8 max-w-[980px] text-lg leading-[1.5] font-medium sm:text-[1.375rem]">
-          There is no enquiry form on this page. The Privacy Policy and the
-          Terms have to exist before any form goes live, and both are still
-          placeholders.
-        </p>
+        <EnquiryForms />
 
-        <div className="mt-12 max-w-[980px]">
-          <EditorialNote label="Why this page reads as it does">
-            <p>
-              There is no Connect draft. The block below is the “Get in touch”
-              section the About and Our People drafts both carry, and the four
-              ways in are Living Work’s. When a Connect draft arrives, this page
-              is where it goes.
-            </p>
-          </EditorialNote>
+        <p
+          id="subscribe"
+          className="eyebrow mt-20 scroll-mt-28 text-base leading-[1.3] tracking-[0.16em] text-gold sm:text-2xl sm:tracking-[0.25em]"
+        >
+          Subscribe to updates
+        </p>
+        <div className="mt-8">
+          <SubscribeForm />
         </div>
       </div>
     </section>
@@ -377,25 +374,13 @@ export function ContactDetailsSection() {
           />
         </div>
 
-        {/* The primary actions, filled at last (4 Dec 2026, GA10): one
-            Action Network form per kind of enquiry, in place of the dashed
-            "[ Email us ]" hold. They open in a new tab — the reader leaves
-            the site to send, and should be able to come back to it. */}
-        <ul className="mt-14 flex flex-wrap gap-4">
-          {enquiryForms.map((form) => (
-            <li key={form.href}>
-              <a
-                href={form.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="eyebrow inline-block rounded-full border-[1.5px] border-gold px-6 py-4 text-[0.8125rem] leading-[1.4] tracking-[0.2em] text-gold transition-colors duration-(--dur-small) ease-quiet hover:bg-gold hover:text-charcoal lg:px-8 lg:text-base"
-              >
-                {form.title}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* The way in is the embedded forms above (4 Dec 2026). */}
+        <a
+          href="#enquire"
+          className="eyebrow mt-14 inline-block rounded-full border-[1.5px] border-gold px-6 py-4 text-[0.8125rem] leading-[1.4] tracking-[0.2em] text-gold transition-colors duration-(--dur-small) ease-quiet hover:bg-gold hover:text-charcoal lg:px-8 lg:text-base"
+        >
+          Send us a message
+        </a>
 
         <p className="mt-10 max-w-[1100px] text-[0.9375rem] leading-[1.5] text-gold">
           {contactNote}
