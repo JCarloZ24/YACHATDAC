@@ -137,7 +137,7 @@ export const beats: Beat[] = [
     // because build documentation §3 names this section and the client's own
     // homepage slides label it — but it is a design-level call, so the
     // wireframes decide whether it renders.
-    eyebrow: "Welcome to Turraburra", // GA1/GA13, 13 Nov 2026
+    eyebrow: "Welcome to Turraburra", // GA1/GA13; website styling (not capitals) confirmed 4 Dec 2026
     // ⚠ CR8 — FNAN asked for "maybe something more heroic?" against this line.
     // Not applied. It is a direction rather than a brief, and it sits under a
     // Welcome to Country eyebrow whose wording is still blocked on Suzanne
@@ -399,7 +399,7 @@ export const wayForward = {
  * Footer Traditional Acknowledgement. Heading and wording supplied by the
  * YACHATDAC team via the site-wide review (comments GA2, GA5; 13 Nov 2026).
  * The closing line is the v3 draft's, added at the reviewer's request.
- * ⚠ A1 — confirming Suzanne wrote or approved this wording is still open.
+ * A1 — approval confirmed by the YACHATDAC team, 4 Dec 2026.
  */
 export const traditionalAcknowledgement = {
   heading: "Traditional Acknowledgement",
@@ -425,6 +425,6 @@ export const welcomeToCountry = {
  * copy at the top of that page because the risk is concentrated there.
  */
 export const culturalAdvice =
-  // Site-wide pop-up (GA9, 13 Nov 2026): phrased after the ABC TV advice.
-  // Provisional until the team confirms the wording.
-  "Aboriginal and Torres Strait Islander people are advised that this website may contain images, voices and names of people who have died.";
+  // Site-wide pop-up (GA9). Wording given verbatim by the YACHATDAC team,
+  // 4 Dec 2026 — do not restyle.
+  "Aboriginal and/or Torres Strait Islander viewers are warned that this website may contain images and voices of deceased persons.";

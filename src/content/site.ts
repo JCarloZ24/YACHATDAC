@@ -285,10 +285,12 @@ export const footerNav: { title: string; links: NavChild[] }[] = [
   {
     title: "Get in touch",
     links: [
-      // GA6, 13 Nov 2026 — destination provisional.
-      { title: "General enquiries", href: "/connect" },
-      { title: "Guesting enquiries", href: "/connect" },
-      { title: "Research & partnerships", href: "/connect" },
+      // Action Network forms, supplied 4 Dec 2026 (GA6). Research and
+      // partnerships have a form each, so the old combined link is split.
+      { title: "General enquiries", href: "https://actionnetwork.org/forms/contact-form-25/" },
+      { title: "Guesting enquiries", href: "https://actionnetwork.org/forms/guest-form/" },
+      { title: "Research enquiries", href: "https://actionnetwork.org/forms/research-query/" },
+      { title: "Partnership enquiries", href: "https://actionnetwork.org/forms/partnership-query/" },
       { title: "Ranger exchange", href: "/connect" },
     ],
   },

@@ -51,6 +51,27 @@ export const contactDetails: readonly ContactDetail[] = [
 ];
 
 /**
+ * Enquiry forms — Action Network, supplied by the YACHATDAC team 4 Dec 2026
+ * in answer to the site-wide review (GA6, GA10). These replace a published
+ * email address and phone number as the Connect page's primary actions.
+ */
+export const enquiryForms = [
+  { title: "Guest enquiry", href: "https://actionnetwork.org/forms/guest-form/" },
+  {
+    title: "Partnership enquiry",
+    href: "https://actionnetwork.org/forms/partnership-query/",
+  },
+  {
+    title: "Research enquiry",
+    href: "https://actionnetwork.org/forms/research-query/",
+  },
+  {
+    title: "General enquiry",
+    href: "https://actionnetwork.org/forms/contact-form-25/",
+  },
+] as const;
+
+/**
  * The router — "Different things go to different people."
  *
  * Worth keeping as four separate destinations rather than one form. A school

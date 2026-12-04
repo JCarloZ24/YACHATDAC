@@ -8,8 +8,8 @@ import { culturalAdvice } from "@/content/homepage";
  *
  * Site-wide review, comment GA9 (13 Nov 2026): "move the advice so it is a
  * pop-up on the main page … phrasing similar to the ABC TV". It replaces the
- * /our-people loading-cover advice (15 Sep 2026). Wording, scope and how often
- * it shows are provisional — the questions went back to the team the same day.
+ * /our-people loading-cover advice (15 Sep 2026). Wording given verbatim
+ * by the YACHATDAC team, 4 Dec 2026; site-wide, first visit only, is our call.
  *
  * No motion: it is a notice the reader must read in stillness, like testimony.
  * Dismissal is remembered per browser; storage failures just mean it shows

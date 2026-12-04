@@ -18,7 +18,7 @@ import {
  *
  * Held content, all visibly marked so none of it can ship by accident:
  *   R1  — Traditional Acknowledgement supplied 13 Nov 2026 (site-wide
- *         review GA2/GA5); Suzanne's sign-off (A1) still to be confirmed.
+ *         review GA2/GA5); A1 approval confirmed 4 Dec 2026.
  *   R15 — ICN and ABN supplied 13 Nov 2026 (GA4).
  *   ⚠ Social profile URLs not supplied — the FOLLOW column and the icon row
  *           render as inert placeholders until site.ts carries real hrefs.

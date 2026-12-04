@@ -8,7 +8,7 @@ import {
   WaveDivider,
 } from "@/components/ui/Furniture";
 import type { SeamGlyphMotif } from "@/components/ui/Furniture";
-import { contactNote } from "@/content/contact";
+import { contactNote, enquiryForms } from "@/content/contact";
 
 /**
  * /connect — "Get in touch", at hi-fi weight.
@@ -344,6 +344,10 @@ export function NoForm() {
  * spot it is missing from. It is not a link and must not become one until
  * `contact.ts` clears `pending`.
  *
+ * Superseded 4 Dec 2026: the team supplied Action Network forms, so the
+ * actions are now real links to those (`enquiryForms`). The email and phone
+ * fields stay pending — the forms are the way in, not an address.
+ *
  * ⚑ NO DOORS HERE. §02 is the router; this is details only.
  */
 export function ContactDetailsSection() {
@@ -373,15 +377,25 @@ export function ContactDetailsSection() {
           />
         </div>
 
-        {/* Drawn, not filled. Not an anchor, not a button — there is nothing
-            for it to do yet, and an element that looks pressable and is not
-            is worse than a shape that plainly is not. */}
-        <p
-          data-placeholder="primary-action"
-          className="eyebrow mt-14 inline-block max-w-full rounded-full border-[1.5px] border-dashed border-gold/70 px-6 py-4 text-[0.8125rem] leading-[1.4] tracking-[0.28em] text-gold lg:px-10 lg:text-base lg:tracking-[0.3125em]"
-        >
-          [ Email us — no confirmed address yet ]
-        </p>
+        {/* The primary actions, filled at last (4 Dec 2026, GA10): one
+            Action Network form per kind of enquiry, in place of the dashed
+            "[ Email us ]" hold. They open in a new tab — the reader leaves
+            the site to send, and should be able to come back to it. */}
+        <ul className="mt-14 flex flex-wrap gap-4">
+          {enquiryForms.map((form) => (
+            <li key={form.href}>
+              <a
+                href={form.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow inline-block rounded-full border-[1.5px] border-gold px-6 py-4 text-[0.8125rem] leading-[1.4] tracking-[0.2em] text-gold transition-colors duration-(--dur-small) ease-quiet hover:bg-gold hover:text-charcoal lg:px-8 lg:text-base"
+              >
+                {form.title}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <p className="mt-10 max-w-[1100px] text-[0.9375rem] leading-[1.5] text-gold">
           {contactNote}
