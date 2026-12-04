@@ -36,6 +36,19 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      /**
+       * One canonical address (4 Dec 2026, user direction): yachatdac.com.au.
+       * www and the .au domain all land there, path kept. All four hosts are
+       * custom domains on the same Worker (wrangler.jsonc).
+       */
+      ...["www.yachatdac.com.au", "yachatdac.au", "www.yachatdac.au"].map(
+        (host) => ({
+          source: "/:path*",
+          has: [{ type: "host" as const, value: host }],
+          destination: "https://yachatdac.com.au/:path*",
+          permanent: true,
+        }),
+      ),
       { source: "/resources", destination: "/the-record", permanent: true },
       {
         source: "/resources/:slug",

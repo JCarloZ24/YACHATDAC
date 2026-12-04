@@ -4,6 +4,9 @@
 	// temporarily paused"). See docs/deploy-cloudflare.md.
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
+	// Kept on alongside the custom domains (routes turn it off by default):
+	// the review link already sent out is the workers.dev one.
+	"workers_dev": true,
 	"name": "yachatdac-web",
 	"compatibility_date": "2026-11-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -22,7 +25,15 @@
 	// https://opennext.js.org/cloudflare/howtos/image
 	"images": {
 		"binding": "IMAGES"
-	}
+	},
+	// Custom domains, 4 Dec 2026. yachatdac.com.au is canonical; the other
+	// three 301 to it via next.config.ts redirects.
+	"routes": [
+		{ "pattern": "yachatdac.com.au", "custom_domain": true },
+		{ "pattern": "www.yachatdac.com.au", "custom_domain": true },
+		{ "pattern": "yachatdac.au", "custom_domain": true },
+		{ "pattern": "www.yachatdac.au", "custom_domain": true }
+	]
 	// No R2 incremental cache on purpose: no route uses ISR or revalidate, and
 	// the-record/[slug] is fully prerendered via generateStaticParams. Add the
 	// r2_buckets block from the adapter template if that ever changes.
