@@ -7,7 +7,6 @@ import {
   WaveDivider,
 } from "@/components/ui/Furniture";
 import type { SeamGlyphMotif } from "@/components/ui/Furniture";
-import { contactNote } from "@/content/contact";
 import { EnquiryForms, SubscribeForm } from "./EnquiryForms";
 
 /**
@@ -328,22 +327,9 @@ export function NoForm() {
    ------------------------------------------------------------------------- */
 
 /**
- * The six fields, the thread arriving as a 2px rule, and an action that is
- * drawn and not filled.
- *
- * ⚠ THE PRIMARY ACTION IS A HOLD, AND IT IS THE POINT OF THE PAGE. Every
- * arrow on the site ends at Connect, and Connect has no address to send
- * anyone to — five of the six fields below are the drafter's own square
- * brackets, the email included. Rendering a live `mailto:` here would send
- * mail somewhere nobody reads while the sender believes they have made
- * contact, which is worse than sending none. So the button is drawn at full
- * size and left unfilled: the shape of the thing that is missing, at the exact
- * spot it is missing from. It is not a link and must not become one until
- * `contact.ts` clears `pending`.
- *
- * Superseded 4 Dec 2026: the team supplied Action Network forms, so the
- * actions are now real links to those (`enquiryForms`). The email and phone
- * fields stay pending — the forms are the way in, not an address.
+ * The remaining contact fields and the enquiry action. On 5 Dec 2026 the
+ * team requested removal of email and phone details because of phishing.
+ * The Action Network forms supplied 4 Dec 2026 remain the way in.
  *
  * ⚑ NO DOORS HERE. §02 is the router; this is details only.
  */
@@ -381,10 +367,6 @@ export function ContactDetailsSection() {
         >
           Send us a message
         </a>
-
-        <p className="mt-10 max-w-[1100px] text-[0.9375rem] leading-[1.5] text-gold">
-          {contactNote}
-        </p>
       </div>
     </section>
   );

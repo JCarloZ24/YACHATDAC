@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Band, BandHeading } from "@/components/layout/Band";
-import { EditorialNote } from "@/components/ui/EditorialNote";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   contactDetails,
-  contactNote,
   contactRoutes,
 } from "@/content/contact";
 import { org } from "@/content/site";
@@ -104,11 +102,6 @@ export function ContactBlock({
         ) : null}
       </div>
 
-      <div className="mt-14 max-w-2xl">
-        <EditorialNote>
-          <p>{contactNote}</p>
-        </EditorialNote>
-      </div>
     </Band>
   );
 }

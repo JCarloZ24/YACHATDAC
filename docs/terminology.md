@@ -1,6 +1,10 @@
 # Terminology sheet
 
-*Last updated: 13 November 2026*
+*Last updated: 5 December 2026*
+
+**Contact details — 5 December 2026, user direction (D5):** do not publish
+email or phone details in the shared contact block due to suspected phishing.
+Use the enquiry forms on Connect instead.
 
 **On-Country** takes a capital O everywhere, mid-sentence included — branding
 direction from the site-wide review (GA14, 13 November 2026).

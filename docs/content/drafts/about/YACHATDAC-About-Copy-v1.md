@@ -1,6 +1,6 @@
 # About — draft copy v1
 
-*Last updated: 18 September 2026*
+*Last updated: 5 December 2026*
 
 > **Page:** About · **Version:** v1 · **State:** draft ·
 > **Governance circle:** open
@@ -169,10 +169,6 @@ Lake Eyre Basin Rangers
 
 **Postal** — [ PO Box, Barcaldine QLD 4725 ]
 
-**Email** — [ info@yachatdac.com.au ]
-
-**Phone** — [ number ]
-
 **Registration** — ICN [ number ] · ABN [ number ]
 
 #### What are you after?
@@ -187,7 +183,6 @@ Different things go to different people. Tell us which and it reaches the right 
 
 [**Something for the record** — Photographs, papers, family records](/connect)
 
-> [ Turraburra has no reliable mobile coverage. If a phone number is published, say which hours it is answered. ]
 
 ---
 

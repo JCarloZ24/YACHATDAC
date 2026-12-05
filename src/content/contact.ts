@@ -8,19 +8,9 @@
  * both pages import it — and so does /connect, which every other page links to
  * without there being a Connect draft of its own.
  *
- * ⚠ EVERY CONTACT DETAIL IS A PLACEHOLDER. The drafts write them as
- * `[ street address ]`, `[ PO Box, Barcaldine QLD 4725 ]`,
- * `[ info@yachatdac.com.au ]`, `[ number ]`, `ICN [ number ] · ABN [ number ]`.
- * The square brackets are the drafter's, and they mean "not confirmed" —
- * including the email address, which looks real and is not.
- *
- * They are modelled as `pending` rather than typed out as strings so the UI
- * cannot render one as a live mailto: or tel: by accident. Publishing an
- * unverified address on a contact page is worse than publishing none: mail
- * goes somewhere nobody reads and the sender thinks they have made contact.
- *
- * Fill these in by clearing `pending` and setting `value`. R15 (the ORIC legal
- * name) and the About draft's ICN/ABN note are the same piece of work.
+ * 5 Dec 2026, user direction (D5): do not publish email or phone details
+ * because of suspected phishing. The enquiry forms are the contact path.
+ * Remaining unconfirmed address details retain their pending markers.
  */
 
 export type ContactDetail = {
@@ -40,13 +30,6 @@ export const contactDetails: readonly ContactDetail[] = [
   },
   { label: "Street address", value: "To be confirmed", pending: true },
   { label: "Postal", value: "PO Box, Barcaldine QLD 4725", pending: true },
-  {
-    label: "Email",
-    value: "info@yachatdac.com.au",
-    pending: true,
-    href: "mailto",
-  },
-  { label: "Phone", value: "To be confirmed", pending: true, href: "tel" },
   { label: "Registration", value: "ICN 8437 · ABN 19 845 146 793" },
 ];
 
@@ -114,13 +97,3 @@ export const contactRoutes = {
     },
   ],
 } as const;
-
-/**
- * Carried on both drafts, directly under the contact block. It is a real
- * operational constraint from the Living Work draft — there is no dependable
- * mobile coverage on the property apart from patches on top of the escarpment
- * — and it is the reason a published phone number needs answering hours
- * against it.
- */
-export const contactNote =
-  "Turraburra has no reliable mobile coverage. If a phone number is published, say which hours it is answered.";
