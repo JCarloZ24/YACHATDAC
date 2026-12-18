@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { FooterGround } from "@/components/layout/FooterGround";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -10,9 +11,9 @@ import {
   RecordHeroV2,
   presentSrc,
 } from "./_components/Sections";
-import { RecordGrid, type ResolvedSlot } from "./_components/Grid";
+import { RecordGrid, RecordGridFromQuery, type ResolvedSlot } from "./_components/Grid";
 import { recordCardMedia } from "@/content/record-media";
-import { recordItems, recordSources, recordTypes } from "@/content/the-record";
+import { recordItems } from "@/content/the-record";
 import "./_components/portal.css";
 
 export const metadata: Metadata = {
@@ -30,8 +31,8 @@ export const metadata: Metadata = {
  * Record", which is what every v3 page calls it when it links here.
  *
  * Incoming links arrive with filters already set — `/the-record?type=story`
- * from the site nav, `/the-record?tag=lore` from Wonder — so the query is read
- * here and handed to the grid as its initial state.
+ * from the site nav, `/the-record?tag=lore` from Wonder. The query is read on
+ * the client (RecordGridFromQuery) so this route stays static.
  *
  * The three ids other pages target are load-bearing and unchanged:
  * #research-and-discovery (the grid), #documents (Wonder's Downloads child)
@@ -44,18 +45,6 @@ export const metadata: Metadata = {
  * shared scroller (grammar: "being drawn in"). Mount it on this page so it
  * cleans up when leaving the catalogue, including navigation to an entry.
  */
-
-/**
- * Query values arrive lowercase from the nav (`?type=story`) while the filter
- * vocabulary is title-case ("Story"). Matched case-insensitively rather than
- * by lowering the vocabulary, so the rail still shows the label the draft
- * wrote. Anything unrecognised falls through to no filter — a bad query string
- * should show the whole record, not an empty page.
- */
-function match(value: string | undefined, options: readonly string[]): string {
-  if (!value) return "";
-  return options.find((o) => o.toLowerCase() === value.toLowerCase()) ?? "";
-}
 
 /**
  * The card thumbnails, with every src checked against the filesystem here so
@@ -76,16 +65,8 @@ function resolveSlots(): Record<string, ResolvedSlot> {
   );
 }
 
-export default async function ResourcesPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
-  const first = (key: string) => {
-    const value = params[key];
-    return Array.isArray(value) ? value[0] : value;
-  };
+export default function ResourcesPage() {
+  const media = resolveSlots();
 
   return (
     /* The blink, like every other route (11 September 2026). This page already
@@ -96,13 +77,11 @@ export default async function ResourcesPage({
       <SmoothScroll />
       <RecordHeroV2 />
 
-      <RecordGrid
-        items={recordItems}
-        media={resolveSlots()}
-        initialType={match(first("type"), recordTypes)}
-        initialSource={match(first("source"), recordSources)}
-        initialTag={first("tag") ?? ""}
-      />
+      {/* Static since 18 Dec 2026 — see RecordGridFromQuery. The fallback is
+          the unfiltered grid, so the prerendered HTML carries every card. */}
+      <Suspense fallback={<RecordGrid items={recordItems} media={media} />}>
+        <RecordGridFromQuery items={recordItems} media={media} />
+      </Suspense>
 
       <KnowledgeGapsV2 />
       <DocumentsLedger />

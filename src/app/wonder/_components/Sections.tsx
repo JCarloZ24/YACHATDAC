@@ -86,8 +86,16 @@ import landscapeStyles from "./Landscape.module.css";
    Shared bits
    ------------------------------------------------------------------------- */
 
-/** Photograph on disk, or null so the slot renders its field. */
+/**
+ * Photograph on disk, or null so the slot renders its field.
+ *
+ * 18 Dec 2026: absolute URLs pass through. The hero films moved to R2
+ * (MEDIA_ORIGIN, src/content/media-origin.ts) on 4 Dec and became
+ * `https://media…` URLs, which no file under public/ matches — every tier
+ * resolved to null and prod showed only the frozen poster.
+ */
 function presentSrc(src: string | null): string | null {
+  if (src && /^https?:\/\//.test(src)) return src;
   return src && existsSync(join(process.cwd(), "public", src)) ? src : null;
 }
 

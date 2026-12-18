@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { register, start } from "@/lib/motion-controller";
 import { createWaveRoll } from "@/lib/motion/wave-roll";
 import { createRecordMasonry } from "@/lib/motion/record-masonry";
 import { createRecordCardHover } from "@/lib/motion/record-card-hover";
-import { browserCopy, type RecordItem, type RecordSource } from "@/content/the-record";
+import {
+  browserCopy,
+  recordSources,
+  recordTypes,
+  type RecordItem,
+  type RecordSource,
+} from "@/content/the-record";
 import type { MediaSlot } from "@/content/lofi/media";
 import { MediaOrField } from "@/components/ui/MediaOrField";
 import { SeamGlyph, WaveDivider, type SeamGlyphMotif } from "@/components/ui/Furniture";
@@ -45,6 +51,40 @@ const SOURCE_GROUND: Record<RecordSource, string> = {
 // columns read.
 const PHOTO_BAND = "aspect-[8/7]";
 const PHOTO_GLYPHS: SeamGlyphMotif[] = ["a", "b", "c"];
+
+/**
+ * Query values arrive lowercase from the nav (`?type=story`) while the filter
+ * vocabulary is title-case ("Story"). Matched case-insensitively; anything
+ * unrecognised falls through to no filter.
+ */
+function match(value: string | null, options: readonly string[]): string {
+  if (!value) return "";
+  return options.find((o) => o.toLowerCase() === value.toLowerCase()) ?? "";
+}
+
+/**
+ * 18 Dec 2026: the incoming `?type` / `?source` / `?tag` filter is read here,
+ * on the client, instead of from the page's `searchParams`. Reading
+ * searchParams on the server made /the-record render per request inside the
+ * Cloudflare Worker, where `presentSrc`'s `existsSync` sees no public/ folder:
+ * the handprint portal got null textures (static fallback, no Three.js) and
+ * every card lost its photo. The page now prerenders; page.tsx wraps this in
+ * Suspense with the unfiltered grid as the prerendered fallback.
+ */
+export function RecordGridFromQuery(props: {
+  items: readonly RecordItem[];
+  media: Record<string, ResolvedSlot>;
+}) {
+  const query = useSearchParams();
+  return (
+    <RecordGrid
+      {...props}
+      initialType={match(query.get("type"), recordTypes)}
+      initialSource={match(query.get("source"), recordSources)}
+      initialTag={query.get("tag") ?? ""}
+    />
+  );
+}
 
 export function RecordGrid({ items, media, initialType = "", initialSource = "", initialTag = "" }: {
   items: readonly RecordItem[];
