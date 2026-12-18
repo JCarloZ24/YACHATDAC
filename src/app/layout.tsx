@@ -66,6 +66,19 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        {/* 18 Dec 2026: Cloudflare Image Transformations (src/lib/image-loader.ts)
+            sometimes answers a first-time resize with 524 when a page asks
+            for many new widths at once — seen on the home, Our People and
+            Wonder photographs, which then showed as broken images. This
+            catches the failed <img> (error does not bubble, so capture) and
+            falls back to the untouched master the Worker serves directly.
+            Inline in <head> so it is listening before the first image loads,
+            ahead of hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=new WeakSet();addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||d.has(t))return;var m=(t.currentSrc||t.src||"").match(/\\/cdn-cgi\\/image\\/[^/]+(\\/.*)$/);if(!m)return;d.add(t);t.removeAttribute("srcset");t.removeAttribute("sizes");t.src=m[1];},true);})();`,
+          }}
+        />
       </head>
       <body className="flex min-h-svh flex-col">
         {/* The click answer, site-wide — grammar `the waterline, click cut`.
